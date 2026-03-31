@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бережная психологическая помощь</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://player.kinescope.io/latest/iframe.player.js"></script>
+
+    <style>
+        :root {
+            --color-bg: #fcfbfa; 
+            --color-bg-alt: #f4efe9; 
+            --color-surface: #ffffff;
+            --color-primary: #8baea4; 
+            --color-primary-hover: #75988e;
+            --color-primary-light: rgba(139, 174, 164, 0.15);
+            --color-accent-beige: #dccdbd; 
+            --color-text-main: #2b2a28; 
+            --color-text-muted: #6b6661;
+            --color-border: #e6dfd8;
+            --color-error: #d9777b;
+            --color-success: #8baea4;
+            
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            
+            --shadow-sm: 0 2px 8px rgba(43, 42, 40, 0.05);
+            --shadow-md: 0 4px 16px rgba(43, 42, 40, 0.08);
+            --shadow-lg: 0 12px 32px rgba(43, 42, 40, 0.12);
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-pill: 100px;
+            
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            background-color: var(--color-bg); 
+            font-size: 18px; 
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-text-main);
+            margin-bottom: 0.5em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-alt {
+            background-color: var(--color-bg-alt);
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--color-text-main);
+            text-transform: lowercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .navbar {
+            background-color: var(--color-surface);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 16px;
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--color-text-main);
+            transition: color var(--transition-fast);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-primary-hover);
+            transition: width var(--transition-base);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-contacts-inline {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .contact-link-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text-main);
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            transition: all var(--transition-fast);
+        }
+
+        .contact-icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid #c0c0c0;
+            border-radius: 50%;
+            transition: border-color var(--transition-fast);
+        }
+
+        .contact-link-btn svg {
+            width: 18px; 
+            height: 18px;
+            fill: none;
+            stroke: var(--color-text-muted);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke var(--transition-fast);
+        }
+
+        .contact-link-btn:hover {
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .contact-link-btn:hover .contact-icon-wrapper {
+            border-color: var(--color-primary);
+        }
+
+        .contact-link-btn:hover svg {
+            stroke: var(--color-primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background-color: var(--color-text-main);
+            transition: var(--transition-base);
+        }
+
+        .mobile-contacts {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 40px;
+            align-items: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .mobile-contacts .contact-link-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 14px 20px;
+        }
+
+        .hero-section {
+            padding: 100px 0;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.95;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 60px;
+            text-align: center;
+        }
+
+        .fact-number {
+            font-family: var(--font-heading);
+            font-size: 42px;
+            color: var(--color-primary-hover);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .fact-text {
+            font-size: 16px;
+            color: var(--color-text-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: var(--radius-pill);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-text-main);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: #ffffff;
+        }
+
+        .btn-telegram {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-telegram:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .approach-card {
+            background-color: var(--color-surface);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .approach-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .approach-icon {
+            margin-bottom: 20px;
+            color: var(--color-primary-hover);
+            width: 40px;
+            height: 40px;
+        }
+
+        .approach-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .approach-card p {
+            color: var(--color-text-muted);
+            font-size: 18px;
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .edu-column {
+            background-color: var(--color-surface);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .edu-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .edu-icon {
+            color: var(--color-primary-hover);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 450px));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--color-border);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-content {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            color: var(--color-text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        /* стили для интерактивного квиза */
+        .quiz-section {
+            background-color: var(--color-surface);
+            padding: 50px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-border);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-progress-wrapper {
+            width: 100%;
+            height: 6px;
+            background-color: var(--color-bg);
+            border-radius: var(--radius-pill);
+            margin-bottom: 40px;
+            display: none; 
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background-color: var(--color-primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .quiz-step.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .quiz-question {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .quiz-description {
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option-label {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .quiz-option-label:hover {
+            border-color: var(--color-primary-hover);
+            background-color: var(--color-bg);
+        }
+
+        .quiz-option-label.selected {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+        }
+
+        .quiz-option-input {
+            display: none; 
+        }
+
+        .quiz-option-custom-radio {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+            margin-right: 15px;
+            position: relative;
+            flex-shrink: 0;
+            transition: border-color var(--transition-fast);
+        }
+
+        .quiz-option-label.selected .quiz-option-custom-radio {
+            border-color: var(--color-primary);
+        }
+
+        .quiz-option-label.selected .quiz-option-custom-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+        }
+
+        /* измененный стиль: чекбоксы теперь круглые */
+        .quiz-option-custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%; /* скругление до круга */
+            border: 2px solid var(--color-border);
+            margin-right: 15px;
+            position: relative;
+            flex-shrink: 0;
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+        }
+
+        .quiz-option-label.selected .quiz-option-custom-checkbox {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        /* галочка внутри круглого чекбокса */
+        .quiz-option-label.selected .quiz-option-custom-checkbox::after {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 5px;
+            height: 10px;
+            border-bottom: 2px solid #fff;
+            border-right: 2px solid #fff;
+        }
+
+        .quiz-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-scale-btn {
+            flex: 1;
+            padding: 20px 0;
+            text-align: center;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 24px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--color-text-muted);
+        }
+
+        .quiz-scale-btn:hover {
+            border-color: var(--color-primary-hover);
+        }
+
+        .quiz-scale-btn.selected {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        .quiz-other-input {
+            width: 100%;
+            padding: 14px 18px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            margin-top: 10px;
+            outline: none;
+            display: none;
+        }
+        
+        .quiz-other-input:focus {
+            border-color: var(--color-primary);
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .quiz-error {
+            color: var(--color-error);
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--color-text-main);
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+            outline: none;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(139, 174, 164, 0.2);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            background-color: var(--color-surface);
+            overflow: hidden;
+            transition: box-shadow var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-summary {
+            padding: 24px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+            color: var(--color-text-main);
+        }
+
+        .faq-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary::after {
+            content: '+';
+            font-size: 28px;
+            color: var(--color-primary-hover);
+            transition: transform var(--transition-fast);
+            line-height: 1;
+        }
+
+        details[open] .faq-summary::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-content {
+            padding: 0 24px 24px;
+            color: var(--color-text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .reviews-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 10px 40px; 
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; 
+        }
+        
+        .reviews-container::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .review-card {
+            background-color: var(--color-surface);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            flex: 0 0 380px; 
+            scroll-snap-align: center;
+            position: relative;
+            z-index: 1;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), z-index 0s;
+        }
+
+        .review-card:hover {
+            transform: scale(1.05); 
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .review-author {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        /* модальные окна */
+        .dialog-modal {
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            margin: auto;
+            
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.3s ease, transform 0.3s ease, display 0.3s ease allow-discrete, overlay 0.3s ease allow-discrete;
+        }
+        
+        .video-modal {
+            padding: 0;
+            max-width: 800px;
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-top: 56.25%;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background-color: #000;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .video-modal .modal-close {
+            top: -40px;
+            right: 0;
+            color: #ffffff;
+        }
+
+        .dialog-modal[open] {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @starting-style {
+            .dialog-modal[open] {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+
+        .dialog-modal::backdrop {
+            background-color: rgba(43, 42, 40, 0.7);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s ease, display 0.3s ease allow-discrete, overlay 0.3s ease allow-discrete;
+        }
+
+        .dialog-modal[open]::backdrop {
+            opacity: 1;
+        }
+
+        @starting-style {
+            .dialog-modal[open]::backdrop {
+                opacity: 0;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--color-text-muted);
+            line-height: 1;
+            padding: 5px;
+            transition: color var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--color-error);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            padding: 20px 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border-left: 6px solid var(--color-primary);
+            transform: translateY(150px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .footer {
+            background-color: var(--color-accent-beige);
+            color: var(--color-text-main);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-main);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            color: var(--color-text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            border-top: 1px solid rgba(43, 42, 40, 0.1);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 60px 0; }
+            .section-title { font-size: 28px; }
+            .header-contacts-inline { display: none; }
+            .mobile-contacts { display: flex; }
+            .hero-section { padding: 40px 0; }
+            .hero { flex-direction: column; text-align: center; gap: 30px; }
+            .hero-title { font-size: 34px; }
+            .btn { width: 100%; }
+            .nav-menu {
+                position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px);
+                background-color: var(--color-surface); flex-direction: column; align-items: center;
+                padding-top: 40px; transform: translateX(-100%); transition: transform var(--transition-base);
+                overflow-y: auto;
+            }
+            .nav-menu.active { transform: translateX(0); }
+            .hamburger { display: flex; }
+            .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .cards-grid, .approach-grid { grid-template-columns: 1fr; }
+            .quiz-scale { gap: 5px; }
+            .quiz-scale-btn { font-size: 20px; padding: 15px 0; }
+            .quiz-section { padding: 30px 20px; }
+            .quiz-nav { flex-direction: column; }
+            .quiz-nav .btn { width: 100%; margin-bottom: 10px; margin-left: 0 !important; }
+            .facts-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+            .video-modal .modal-close { top: -40px; right: 10px; }
+            .review-card { flex: 0 0 85vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">Имя Фамилия</div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a class="nav-link" onclick="document.getElementById('approach').scrollIntoView({behavior: 'smooth'})">Мой подход</a></li>
+                <li><a class="nav-link" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Услуги</a></li>
+                <li><a class="nav-link" onclick="document.getElementById('faq').scrollIntoView({behavior: 'smooth'})">Частые вопросы</a></li>
+                
+                <div class="mobile-contacts">
+                    <a href="tel:+79990000000" class="contact-link-btn">
+                        <div class="contact-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        8 999 000 0000
+                    </a>
+                    <a href="mailto:hello@psycholog.ru" class="contact-link-btn">
+                        <div class="contact-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        Написать
+                    </a>
+                </div>
+            </ul>
+
+            <div class="header-contacts-inline">
+                <a href="tel:+79990000000" class="contact-link-btn">
+                    <div class="contact-icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    8 999 000 0000
+                </a>
+                <a href="mailto:hello@psycholog.ru" class="contact-link-btn">
+                    <div class="contact-icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    Написать
+                </a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero fade-in-up">
+                <div class="hero-text">
+                    <h1 class="hero-title">Бережная психологическая помощь</h1>
+                    <p class="hero-subtitle">Безопасное пространство, где вас услышат и поймут. Вместе мы найдем внутренние опоры для преодоления трудностей.</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('quiz-booking').scrollIntoView({behavior: 'smooth'})">Пройти опрос и записаться</button>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://i.yapx.ru/dRaqq.png" alt="атмосфера принятия">
+                </div>
+            </div>
+            
+            <div class="container facts-grid fade-in-up">
+                <div>
+                    <div class="fact-number">>10</div>
+                    <div class="fact-text">лет частной практики</div>
+                </div>
+                <div>
+                    <div class="fact-number">500+</div>
+                    <div class="fact-text">проведенных сессий</div>
+                </div>
+                <div>
+                    <div class="fact-number">2</div>
+                    <div class="fact-text">высших образования</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="approach">
+            <div class="container fade-in-up">
+                <h2 class="section-title">Мой подход</h2>
+                <div class="approach-grid">
+                    <div class="approach-card">
+                        <svg class="approach-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <h3>Абсолютная безопасность</h3>
+                        <p>Моя главная задача - создать для вас безопасное пространство. Я не оцениваю вас, не осуждаю и не учу жить. Вы можете быть собой.</p>
+                    </div>
+
+                    <div class="approach-card">
+                        <svg class="approach-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <h3>Бережные практики</h3>
+                        <p>Я использую мягкие методы терапии. Мы не будем форсировать события или погружаться в травматичный опыт, пока вы к этому не готовы.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn btn-outline" id="open-video-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Посмотреть мое видео-обращение
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container fade-in-up">
+                <h2 class="section-title">Образование и квалификация</h2>
+                <div class="edu-grid">
+                    <div class="edu-column">
+                        <h3 style="font-size: 22px;">Базовое психологическое</h3>
+                        <div class="edu-list">
+                            <div class="edu-item">
+                                <svg class="edu-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg>
+                                <div>
+                                    <strong style="font-size: 18px;">Московский государственный университет</strong>
+                                    <div style="color: var(--color-text-muted); font-size: 16px; margin-top: 4px;">магистр психологии, 2010 - 2016</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edu-column">
+                        <h3 style="font-size: 22px;">Дополнительное</h3>
+                        <div class="edu-list">
+                            <div class="edu-item">
+                                <svg class="edu-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg>
+                                <div>
+                                    <strong style="font-size: 18px;">Институт христианской психологии</strong>
+                                    <div style="color: var(--color-text-muted); font-size: 16px; margin-top: 4px;">повышение квалификации, 2019</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="services">
+            <div class="container fade-in-up">
+                <h2 class="section-title">Услуги, цены и форматы</h2>
+                <div class="cards-grid">
+                    
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Индивидуальная сессия</h3>
+                            <p class="card-text">Глубокая проработка личных запросов, поиск внутренних опор в безопасной обстановке.</p>
+                            
+                            <div style="margin-bottom: 25px; font-size: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border);">
+                                    <span style="color: var(--color-text-muted);">Формат:</span>
+                                    <strong>онлайн (видеозвонок)</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--color-text-muted);">Стоимость (55 мин):</span>
+                                    <strong>4 000 руб.</strong>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline" style="margin-top: auto;" onclick="document.getElementById('quiz-booking').scrollIntoView({behavior: 'smooth'})">Выбрать</button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">Семейная терапия</h3>
+                            <p class="card-text">Помощь в разрешении конфликтов, восстановление доверия и понимания в паре.</p>
+                            
+                            <div style="margin-bottom: 25px; font-size: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border);">
+                                    <span style="color: var(--color-text-muted);">Формат:</span>
+                                    <strong>онлайн (видеозвонок)</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--color-text-muted);">Стоимость (90 мин):</span>
+                                    <strong>6 000 руб.</strong>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline" style="margin-top: auto;" onclick="document.getElementById('quiz-booking').scrollIntoView({behavior: 'smooth'})">Выбрать</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- блок опроса и записи -->
+        <section class="section" id="quiz-booking">
+            <div class="container fade-in-up">
+                <div class="quiz-section">
+                    
+                    <div class="quiz-progress-wrapper" id="quiz-progress-wrapper">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+
+                    <div class="quiz-error" id="quiz-error">пожалуйста, выберите один из вариантов, чтобы продолжить.</div>
+
+                    <!-- экран 1: Приветствие -->
+                    <div class="quiz-step active" data-step="1">
+                        <h2 class="quiz-question">Давайте познакомимся чуть ближе</h2>
+                        <p class="quiz-description">Этот короткий опрос поможет мне лучше понять вашу ситуацию и подготовиться к нашей первой встрече. Отвечайте так, как чувствуете сейчас - здесь нет правильных или неправильных ответов.</p>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn btn-primary" onclick="nextQuizStep()">Начнем знакомство</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 2: Суть запроса -->
+                    <div class="quiz-step" data-step="2">
+                        <h2 class="quiz-question">Что вас сейчас больше всего беспокоит?</h2>
+                        <p class="quiz-description">Выберите один основной вариант</p>
+                        
+                        <div class="quiz-options">
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q2')">
+                                <input type="radio" name="q2" value="Тревога и стресс" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Постоянная тревога, напряжение или стресс.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q2')">
+                                <input type="radio" name="q2" value="Сложности в отношениях" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Сложности в отношениях с партнером, семьей или коллегами.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q2')">
+                                <input type="radio" name="q2" value="Поиск себя" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Поиск себя, выгорание или проблемы с самооценкой.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q2')">
+                                <input type="radio" name="q2" value="Кризис или потеря" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Переживание острого кризиса, расставания или потери.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q2', true)">
+                                <input type="radio" name="q2" value="Другое" class="quiz-option-input" id="q2-other-radio">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Другое</span>
+                            </label>
+                            <input type="text" id="q2-other-text" class="quiz-other-input" placeholder="кратко опишите вашу ситуацию...">
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px;">Далее</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 3: Длительность -->
+                    <div class="quiz-step" data-step="3">
+                        <h2 class="quiz-question">Как долго вы испытываете эти трудности?</h2>
+                        <div class="quiz-options">
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q3')">
+                                <input type="radio" name="q3" value="Несколько дней или недель" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Несколько дней или недель.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q3')">
+                                <input type="radio" name="q3" value="От месяцев до года" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>От нескольких месяцев до года.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q3')">
+                                <input type="radio" name="q3" value="Больше года" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Больше года.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q3')">
+                                <input type="radio" name="q3" value="Затрудняюсь ответить" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Затрудняюсь ответить.</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px;">Далее</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 4: Оценка ресурса -->
+                    <div class="quiz-step" data-step="4">
+                        <h2 class="quiz-question">Оцените свой текущий уровень внутренних сил</h2>
+                        <p class="quiz-description">Где 1 - сил нет совсем, а 5 - чувствуете себя стабильно и энергично.</p>
+                        
+                        <div class="quiz-scale">
+                            <div class="quiz-scale-btn" onclick="selectScaleOption(this, 'q4', 1)">1</div>
+                            <div class="quiz-scale-btn" onclick="selectScaleOption(this, 'q4', 2)">2</div>
+                            <div class="quiz-scale-btn" onclick="selectScaleOption(this, 'q4', 3)">3</div>
+                            <div class="quiz-scale-btn" onclick="selectScaleOption(this, 'q4', 4)">4</div>
+                            <div class="quiz-scale-btn" onclick="selectScaleOption(this, 'q4', 5)">5</div>
+                            <input type="hidden" name="q4" id="q4-hidden" value="">
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px;">Далее</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 5: Прошлый опыт -->
+                    <div class="quiz-step" data-step="5">
+                        <h2 class="quiz-question">Был ли у вас ранее опыт работы с психологом?</h2>
+                        <div class="quiz-options">
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q5')">
+                                <input type="radio" name="q5" value="Да, полезный" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Да, и это был полезный опыт.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q5')">
+                                <input type="radio" name="q5" value="Да, негативный" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Да, но опыт был скорее негативным или без результата.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="selectRadioOption(event, this, 'q5')">
+                                <input type="radio" name="q5" value="Нет" class="quiz-option-input">
+                                <div class="quiz-option-custom-radio"></div>
+                                <span>Нет, это мой первый раз.</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px;">Далее</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 6: Ожидания (с круглыми чекбоксами) -->
+                    <div class="quiz-step" data-step="6">
+                        <h2 class="quiz-question">Чего вы ожидаете от наших встреч?</h2>
+                        <p class="quiz-description">Можно выбрать несколько вариантов</p>
+                        
+                        <div class="quiz-options">
+                            <label class="quiz-option-label" onclick="toggleCheckboxOption(event, this)">
+                                <input type="checkbox" name="q6" value="Безопасное пространство" class="quiz-option-input">
+                                <div class="quiz-option-custom-checkbox"></div>
+                                <span>Безопасного пространства, где меня не осудят и просто выслушают.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="toggleCheckboxOption(event, this)">
+                                <input type="checkbox" name="q6" value="Инструменты" class="quiz-option-input">
+                                <div class="quiz-option-custom-checkbox"></div>
+                                <span>Конкретных инструментов и практических техник для решения проблемы.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="toggleCheckboxOption(event, this)">
+                                <input type="checkbox" name="q6" value="Глубокий анализ" class="quiz-option-input">
+                                <div class="quiz-option-custom-checkbox"></div>
+                                <span>Глубокого анализа моего прошлого и причин моего поведения.</span>
+                            </label>
+                            
+                            <label class="quiz-option-label" onclick="toggleCheckboxOption(event, this, true)">
+                                <input type="checkbox" name="q6" value="Довериться процессу" class="quiz-option-input" id="q6-dont-know">
+                                <div class="quiz-option-custom-checkbox"></div>
+                                <span>Пока не знаю, хочу довериться процессу.</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px;">Далее</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 7: Контакты -->
+                    <div class="quiz-step" data-step="7">
+                        <h2 class="quiz-question">Оставьте контакты для связи</h2>
+                        <p class="quiz-description">Я напишу вам, чтобы мы смогли подобрать удобное время.</p>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label" for="quiz-name">Как к вам обращаться?</label>
+                            <input type="text" id="quiz-name" class="form-input" placeholder="например, анна" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="quiz-contact-method">Удобный способ связи</label>
+                            <select id="quiz-contact-method" class="form-select" required>
+                                <option value="telegram">Telegram</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="phone">Звонок</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width" style="margin-bottom: 30px;">
+                            <label class="form-label" for="quiz-phone">Ваш телефон</label>
+                            <input type="tel" id="quiz-phone" class="form-input" placeholder="+7 (999) 000-00-00" required>
+                        </div>
+
+                        <div class="quiz-nav">
+                            <button type="button" class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                            <button type="button" class="btn btn-primary" onclick="nextQuizStep()" style="padding: 12px 24px; font-size: 16px; flex-grow: 1; margin-left: 15px;">Выбрать время сессии</button>
+                        </div>
+                    </div>
+
+                    <!-- экран 8: Выбор слота и Telegram -->
+                    <div class="quiz-step" data-step="8">
+                        <h2 class="quiz-question">Выберите удобное время</h2>
+                        <p class="quiz-description">Укажите желаемую дату и перейдите в Telegram для финального подтверждения.</p>
+                        
+                        <form id="quiz-form" onsubmit="submitQuizAndRedirect(event)">
+                            <div class="form-group full-width">
+                                <label class="form-label" for="quiz-date">Желаемая дата</label>
+                                <input type="date" id="quiz-date" class="form-input" required>
+                            </div>
+
+                            <div class="form-group full-width" style="margin-bottom: 30px;">
+                                <label class="form-label" for="quiz-time">Свободные слоты (МСК)</label>
+                                <select id="quiz-time" class="form-select" required>
+                                    <option value="" disabled selected>выберите время</option>
+                                    <option value="10:00">10:00 - утро</option>
+                                    <option value="14:00">14:00 - день</option>
+                                    <option value="18:00">18:00 - вечер</option>
+                                </select>
+                            </div>
+
+                            <div class="quiz-nav">
+                                <button type="button" class="btn btn-outline" onclick="prevQuizStep()" style="padding: 12px 24px; font-size: 16px;">Назад</button>
+                                <button type="submit" class="btn btn-telegram" style="padding: 12px 24px; font-size: 16px; flex-grow: 1; margin-left: 15px; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.62-.2-1.12-.31-1.09-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                                    Перейти в Telegram
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section class="section section-alt" id="faq">
+            <div class="container fade-in-up">
+                <h2 class="section-title">Частые вопросы</h2>
+                <div class="faq-container">
+                    <details class="faq-item">
+                        <summary class="faq-summary">Как проходит первая сессия?</summary>
+                        <div class="faq-content">
+                            На первой встрече мы знакомимся, обсуждаем ваш запрос и определяем формат дальнейшей работы. Это время, чтобы понять, комфортно ли нам работать вместе, и наметить первые шаги к решению проблемы.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">Сколько сессий мне потребуется?</summary>
+                        <div class="faq-content">
+                            Все очень индивидуально. Для решения конкретного точечного вопроса иногда достаточно 3-5 встреч. Если речь идет о глубоких изменениях паттернов поведения или длительном стрессе, потребуется более продолжительная терапия. Мы обсуждаем это вместе.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">Гарантируете ли вы конфиденциальность?</summary>
+                        <div class="faq-content">
+                            Да, полная конфиденциальность - это базовый этический принцип моей работы. Все, что мы обсуждаем на сессии, остается строго между нами. Информация не передается третьим лицам ни при каких обстоятельствах.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="reviews">
+            <div class="container fade-in-up">
+                <h2 class="section-title">Отзывы клиентов</h2>
+                
+                <div class="reviews-container">
+                    <div class="review-card">
+                        <p class="review-text">«Очень вдумчивый подход. Мне помогли разобраться в себе, не нарушая моих личных границ. Спасибо за безопасное пространство.»</p>
+                        <span class="review-author">Анна С.</span>
+                    </div>
+                    <div class="review-card">
+                        <p class="review-text">«Спокойная атмосфера и глубокое понимание. Сессии стали для меня настоящей опорой в трудный период. Я снова чувствую себя живым.»</p>
+                        <span class="review-author">Михаил В.</span>
+                    </div>
+                    <div class="review-card">
+                        <p class="review-text">«Долго не решалась пойти к психологу, но здесь я сразу почувствовала бережное отношение. Мы продвигаемся шаг за шагом в моем темпе.»</p>
+                        <span class="review-author">Елена К.</span>
+                    </div>
+                    <div class="review-card">
+                        <p class="review-text">«Спасибо за помощь в сохранении нашей семьи. Мы с мужем наконец-то начали слышать друг друга без упреков.»</p>
+                        <span class="review-author">Мария и Антон</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-outline" onclick="document.getElementById('review-modal').showModal()">Оставить свой отзыв</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Имя Фамилия</div>
+            <div class="footer-links">
+                <a onclick="document.getElementById('approach').scrollIntoView({behavior: 'smooth'})" style="cursor: pointer;">Мой подход</a>
+                <a onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" style="cursor: pointer;">Услуги и цены</a>
+                <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+                <a href="mailto:hello@psycholog.ru">hello@psycholog.ru</a>
+            </div>
+            <div class="footer-copyright">
+                © 2026 Бережная психологическая помощь. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- модальное окно: отзыв -->
+    <dialog class="dialog-modal" id="review-modal">
+        <button class="modal-close" onclick="this.closest('dialog').close()" aria-label="закрыть">×</button>
+        <h3 style="margin-bottom: 25px; text-align: center; font-size: 26px;">Оставить отзыв</h3>
+        <form id="review-form">
+            <div class="form-group">
+                <label class="form-label" for="review-name">Ваше имя</label>
+                <input type="text" id="review-name" class="form-input" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 30px;">
+                <label class="form-label" for="review-text">Ваш отзыв</label>
+                <textarea id="review-text" class="form-textarea" required placeholder="поделитесь вашими впечатлениями от сессий..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить отзыв</button>
+        </form>
+    </dialog>
+
+    <!-- модальное окно: видео плеер -->
+    <dialog class="dialog-modal video-modal" id="video-modal">
+        <button class="modal-close" onclick="this.closest('dialog').close()" aria-label="закрыть">×</button>
+        <div class="video-wrapper">
+            <iframe id="kinescope-player" src="" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </dialog>
+
+    <div class="toast" id="submit-toast">
+        <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: var(--color-success);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span id="toast-message">Данные успешно отправлены!</span>
+    </div>
+
+    <script>
+        function showToast(customMessage) {
+            const toast = document.getElementById('submit-toast');
+            const messageEl = document.getElementById('toast-message');
+            
+            if(customMessage) {
+                messageEl.textContent = customMessage;
+            } else {
+                messageEl.textContent = 'Данные успешно отправлены!';
+            }
+
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // скролл анимация
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => { observer.observe(el); });
+
+            // мобильное меню
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // логика видео kinescope
+            const videoModal = document.getElementById('video-modal');
+            const videoIframe = document.getElementById('kinescope-player');
+            const videoBtn = document.getElementById('open-video-btn');
+            const videoBaseUrl = 'https://kinescope.io/embed/2pHSrQxzCMMtw11GKD32qY';
+            let kPlayer = null;
+
+            if(videoBtn && videoModal && videoIframe) {
+                videoBtn.addEventListener('click', () => {
+                    videoModal.showModal();
+                    if (!kPlayer && window.Kinescope) {
+                        videoIframe.src = videoBaseUrl + '?auto_play=true';
+                        kPlayer = window.Kinescope.IframePlayer(videoIframe);
+                        kPlayer.on(window.Kinescope.Events.Ended, () => { videoModal.close(); });
+                    } else if (kPlayer) {
+                        kPlayer.play();
+                    } else {
+                        videoIframe.src = videoBaseUrl + '?auto_play=true';
+                    }
+                });
+
+                videoModal.addEventListener('close', () => {
+                    if (kPlayer) kPlayer.pause();
+                    else videoIframe.src = '';
+                });
+            }
+
+            // форма отзыва
+            const reviewForm = document.getElementById('review-form');
+            if(reviewForm) {
+                reviewForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    showToast('Спасибо! Ваш отзыв отправлен.');
+                    reviewForm.reset();
+                    document.getElementById('review-modal').close();
+                });
+            }
+
+            // закрытие модалок
+            const modals = document.querySelectorAll('dialog');
+            modals.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    const dialogDimensions = modal.getBoundingClientRect();
+                    if (e.clientX < dialogDimensions.left || e.clientX > dialogDimensions.right || e.clientY < dialogDimensions.top || e.clientY > dialogDimensions.bottom) {
+                        modal.close();
+                    }
+                });
+            });
+        });
+
+        /* --- ЛОГИКА ИНТЕРАКТИВНОГО КВИЗА --- */
+        let currentQuizStep = 1;
+        const totalQuizSteps = 8; // обновлено количество шагов
+
+        function updateQuizProgress() {
+            const progressWrapper = document.getElementById('quiz-progress-wrapper');
+            const progressFill = document.getElementById('quiz-progress-fill');
+            
+            if (currentQuizStep === 1) {
+                progressWrapper.style.display = 'none';
+            } else {
+                progressWrapper.style.display = 'block';
+                // шагов с прогрессом 7 (со 2 по 8)
+                const percent = ((currentQuizStep - 1) / (totalQuizSteps - 1)) * 100;
+                progressFill.style.width = percent + '%';
+            }
+        }
+
+        function validateCurrentStep() {
+            const stepEl = document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`);
+            const errorEl = document.getElementById('quiz-error');
+            let isValid = true;
+
+            if (currentQuizStep === 2) {
+                const checked = stepEl.querySelector('input[name="q2"]:checked');
+                if (!checked) isValid = false;
+                if (checked && checked.value === 'Другое') {
+                    const textVal = document.getElementById('q2-other-text').value.trim();
+                    if (textVal === '') isValid = false;
+                }
+            } else if (currentQuizStep === 3) {
+                const checked = stepEl.querySelector('input[name="q3"]:checked');
+                if (!checked) isValid = false;
+            } else if (currentQuizStep === 4) {
+                const hiddenInput = document.getElementById('q4-hidden');
+                if (!hiddenInput.value) isValid = false;
+            } else if (currentQuizStep === 5) {
+                const checked = stepEl.querySelector('input[name="q5"]:checked');
+                if (!checked) isValid = false;
+            } else if (currentQuizStep === 6) {
+                const checked = stepEl.querySelectorAll('input[name="q6"]:checked');
+                if (checked.length === 0) isValid = false;
+            } else if (currentQuizStep === 7) {
+                const name = document.getElementById('quiz-name').value.trim();
+                const phone = document.getElementById('quiz-phone').value.trim();
+                if (name === '' || phone === '') {
+                    isValid = false;
+                    errorEl.textContent = 'пожалуйста, заполните ваше имя и телефон.';
+                } else {
+                    // возвращаем стандартный текст ошибки для других шагов
+                    errorEl.textContent = 'пожалуйста, выберите один из вариантов, чтобы продолжить.';
+                }
+            }
+
+            if (!isValid) {
+                errorEl.style.display = 'block';
+            } else {
+                errorEl.style.display = 'none';
+            }
+            return isValid;
+        }
+
+        function nextQuizStep() {
+            if (currentQuizStep > 1 && !validateCurrentStep()) return;
+            
+            if (currentQuizStep < totalQuizSteps) {
+                document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`).classList.remove('active');
+                currentQuizStep++;
+                document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`).classList.add('active');
+                updateQuizProgress();
+                document.getElementById('quiz-error').style.display = 'none';
+            }
+        }
+
+        function prevQuizStep() {
+            if (currentQuizStep > 1) {
+                document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`).classList.remove('active');
+                currentQuizStep--;
+                document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`).classList.add('active');
+                updateQuizProgress();
+                document.getElementById('quiz-error').style.display = 'none';
+            }
+        }
+
+        function selectRadioOption(event, labelEl, groupName, isOther = false) {
+            event.preventDefault(); 
+            
+            const container = labelEl.closest('.quiz-options');
+            container.querySelectorAll('.quiz-option-label').forEach(el => el.classList.remove('selected'));
+            
+            labelEl.classList.add('selected');
+            const radio = labelEl.querySelector('input[type="radio"]');
+            radio.checked = true;
+
+            const otherInput = document.getElementById(groupName + '-other-text');
+            if (otherInput) {
+                if (isOther) {
+                    otherInput.style.display = 'block';
+                    otherInput.focus();
+                } else {
+                    otherInput.style.display = 'none';
+                }
+            }
+            document.getElementById('quiz-error').style.display = 'none';
+        }
+
+        function selectScaleOption(btnEl, groupName, value) {
+            const container = btnEl.closest('.quiz-scale');
+            container.querySelectorAll('.quiz-scale-btn').forEach(el => el.classList.remove('selected'));
+            
+            btnEl.classList.add('selected');
+            document.getElementById(groupName + '-hidden').value = value;
+            document.getElementById('quiz-error').style.display = 'none';
+        }
+
+        function toggleCheckboxOption(event, labelEl, isDontKnow = false) {
+            event.preventDefault(); 
+            
+            const checkbox = labelEl.querySelector('input[type="checkbox"]');
+            const container = labelEl.closest('.quiz-options');
+            
+            if (labelEl.classList.contains('selected')) {
+                labelEl.classList.remove('selected');
+                checkbox.checked = false;
+            } else {
+                labelEl.classList.add('selected');
+                checkbox.checked = true;
+                
+                if (isDontKnow) {
+                    container.querySelectorAll('.quiz-option-label').forEach(el => {
+                        if (el !== labelEl) {
+                            el.classList.remove('selected');
+                            el.querySelector('input').checked = false;
+                        }
+                    });
+                } else {
+                    const dontKnowLabel = document.getElementById('q6-dont-know').closest('.quiz-option-label');
+                    if (dontKnowLabel) {
+                        dontKnowLabel.classList.remove('selected');
+                        document.getElementById('q6-dont-know').checked = false;
+                    }
+                }
+            }
+            
+            document.getElementById('quiz-error').style.display = 'none';
+        }
+
+        function submitQuizAndRedirect(e) {
+            e.preventDefault();
+            
+            const date = document.getElementById('quiz-date').value;
+            const time = document.getElementById('quiz-time').value;
+            const errorEl = document.getElementById('quiz-error');
+            
+            if (!date || !time) {
+                errorEl.textContent = 'пожалуйста, выберите дату и время.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            showToast('Заявка сформирована! Перенаправляем в Telegram...');
+            
+            // имитация отправки данных и переход в телеграм через 1.5 секунды
+            setTimeout(() => {
+                // замените "username" на реальный логин в telegram
+                window.open('https://t.me/username', '_blank');
+                
+                // сброс квиза
+                document.getElementById('quiz-form').reset();
+                document.querySelectorAll('.quiz-option-label, .quiz-scale-btn').forEach(el => el.classList.remove('selected'));
+                const otherInputs = document.querySelectorAll('.quiz-other-input');
+                otherInputs.forEach(el => { el.style.display = 'none'; el.value = ''; });
+                document.getElementById('q4-hidden').value = '';
+                document.getElementById('quiz-name').value = '';
+                document.getElementById('quiz-phone').value = '';
+                
+                document.querySelector(`.quiz-step[data-step="${currentQuizStep}"]`).classList.remove('active');
+                currentQuizStep = 1;
+                document.querySelector(`.quiz-step[data-step="1"]`).classList.add('active');
+                updateQuizProgress();
+                errorEl.style.display = 'none';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
